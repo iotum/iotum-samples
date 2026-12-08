@@ -1,0 +1,24 @@
+import { useLocation } from 'wouter';
+import styles from './TokenButton.module.css'; 
+
+function TokenButton({ position = 'left' }) { // 'left' is default if no position is provided
+  const [, navigate] = useLocation();
+  
+  const handleClick = () => {
+    console.log('Token Button Clicked, Go To the Token Page.');
+    navigate('/');
+  };
+
+  // Determine the button position class
+  const positionClass = position === 'right' ? styles.right : styles.left;
+
+  return (
+    <div>
+      <button className={`${styles.tokenButton} ${positionClass}`} onClick={handleClick}>
+        Token Page
+      </button>
+    </div>
+  );
+}
+
+export default TokenButton;
